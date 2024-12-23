@@ -2,24 +2,27 @@
 
 ## Gradle modules
 
+The SDK is [modularised](https://developer.android.com/topic/modularization) by feature to enable 
+the project to grow in a way that is sustainable and scalable, both in terms of maintenance cost and
+build performance.
+
 Gradle modules are separated into several categories:
-- Main library modules
-  - `library:public-api` - the public API visible to the host app.
-  - `library:shared-api` - public API shared between the host app and library modules.
-  - `library:internal` - depends on every module in the library to build the dependency graph.
+- Main sdk modules
+  - `sdk:public-api` - the public API visible to the host app.
+  - `sdk:shared-api` - public API shared between the host app and SDK modules.
+  - `sdk:internal` - depends on every module in the SDK to build the dependency graph.
 - Feature modules
-  - `features:<feature-name>:public-api` - public API (interfaces) for features of the library, visible to the host app.
+  - `features:<feature-name>:public-api` - public API (interfaces) for features of the sdk, visible to the host app.
   - `features:<feature-name>:internal-api` - shared contract within the SDK, for example the navigation graph that a feature hosts.
   - `features:<feature-name>:internal` - implementations for features.
 - Library modules
   - `libraries:<library-name>` - low level utilities that do not have many dependencies.
 
-### Visibility
-Avoid exposing implementation details that could be kept internal.
-- If it is not possible to apply the `internal` visibility modifier to an internal implementation, create a separate module to hold these internal feature implementations. This way there are two modules, one to expose the public API and one for the private implementation.
-- Do not split API/implementation if it is not necessary. For example, a simple library module that exposes only utility functions may fall into this category.
+- Separate feature modules into two modules: an abstract API module and an internal implementation module. Use dependency injection to supply implementations.
+- Be mindful that not all feature APIs may be relevant to the consumer of the SDK. Split API modules into public and internal APIs.
+- For library modules and low-level utilities, splitting the API and implementation may not always be necessary. However, make sure to use the internal visibility modifier whenever possible.
 
-## Dependencies between modules
+### Dependencies between modules
 
 This diagram shows key dependencies between modules.
 
@@ -52,8 +55,8 @@ flowchart TD
         :app --> :sdk:public-api
         :sdk:public-api -- exposes --> :features:feature-a:public-api
         :sdk:public-api -- exposes --> :sdk:shared-api
+        :sdk:public-api --> :sdk:internal
         
-        :sdk:internal --> :sdk:public-api
         :sdk:internal --> :features:feature-a:internal
         :sdk:internal --> :features:feature-b:internal
 
