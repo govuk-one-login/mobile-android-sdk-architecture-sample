@@ -32,11 +32,11 @@ Note that not all modules and dependencies are displayed.
 ```mermaid
 flowchart TD
 
-    subgraph One Login app
-      :app[one-login-app]
+    subgraph The host app
+      :app[host-app]
     end
 
-    subgraph CRI Orchestrator
+    subgraph The SDK
         subgraph sdk
             :sdk:public-api
             :sdk:internal
