@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "library-initialisation-poc"
+rootProject.name = "sdk-architecture-sample"
 include(":app")
 
 include(":sdk:public-api")
