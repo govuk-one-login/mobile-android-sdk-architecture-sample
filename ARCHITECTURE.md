@@ -18,6 +18,7 @@ Gradle modules are separated into several categories:
 - Library modules
   - `libraries:<library-name>` - low level utilities that do not have many dependencies.
 
+### Separating API from implementation
 - Separate feature modules into two modules: an abstract API module and an internal implementation module. Use dependency injection to supply implementations.
 - Be mindful that not all feature APIs may be relevant to the consumer of the SDK. Split API modules into public and internal APIs.
 - For library modules and low-level utilities, splitting the API and implementation may not always be necessary. However, make sure to use the internal visibility modifier whenever possible.
