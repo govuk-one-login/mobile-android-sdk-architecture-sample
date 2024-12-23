@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.squareup.anvil.annotations.ContributesTo
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 
 interface DeveloperSettingsEntryPoints {
     @Composable
@@ -16,7 +16,7 @@ interface DeveloperSettingsEntryPoints {
 }
 
 @ActivityScope
-@ContributesTo(LibraryScope::class)
+@ContributesTo(SdkScope::class)
 interface DeveloperSettingsEntryPointsComponent {
     fun developerSettingsEntryPoints(): DeveloperSettingsEntryPoints
 }

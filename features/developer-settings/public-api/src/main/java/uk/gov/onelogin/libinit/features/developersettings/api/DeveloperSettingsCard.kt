@@ -3,7 +3,7 @@ package uk.gov.onelogin.libinit.features.developersettings.api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import uk.gov.onelogin.libinit.features.developersettings.internalapi.DeveloperSettingsEntryPointsComponent
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibraryComponent
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkComponent
 
 /**
  * A card that allows a user to access developer settings for the library.
@@ -13,7 +13,7 @@ import uk.gov.onelogin.libinit.sdk.sharedapi.LibraryComponent
  */
 @Composable
 fun DeveloperSettingsCard(
-    component: LibraryComponent,
+    component: SdkComponent,
     modifier: Modifier = Modifier,
     debugCounter: Int,
     onClickDebugCounter: () -> Unit,

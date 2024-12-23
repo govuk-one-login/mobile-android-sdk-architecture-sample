@@ -1,15 +1,15 @@
 package uk.gov.onelogin.libinit.sdk.internal
 
 import uk.gov.onelogin.libinit.features.cleardata.api.ClearDataUseCase
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibrarySingleton
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibrarySingletonComponent
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingleton
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingletonComponent
 import javax.inject.Inject
 
-class LibrarySingletonImpl : LibrarySingleton {
+class SdkSingletonImpl : SdkSingleton {
     private val mergedComponent =
-        DaggerMergedBaseLibrarySingletonComponent.factory().create()
+        DaggerMergedBaseSdkSingletonComponent.factory().create()
 
-    override val component: LibrarySingletonComponent = mergedComponent
+    override val component: SdkSingletonComponent = mergedComponent
 
     init {
         mergedComponent.inject(this)

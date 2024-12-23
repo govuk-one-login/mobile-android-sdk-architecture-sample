@@ -3,7 +3,7 @@ package uk.gov.onelogin.libinit.features.proveidentity.api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityEntryPointsComponent
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibraryComponent
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkComponent
 
 /**
  * A card that allows a user to start proving their identity.
@@ -15,7 +15,7 @@ import uk.gov.onelogin.libinit.sdk.sharedapi.LibraryComponent
  */
 @Composable
 fun ProveIdentityCard(
-    component: LibraryComponent,
+    component: SdkComponent,
     modifier: Modifier = Modifier,
 ) {
     (component as ProveIdentityEntryPointsComponent).proveIdentityEntryPoints().ProveIdentityCard(

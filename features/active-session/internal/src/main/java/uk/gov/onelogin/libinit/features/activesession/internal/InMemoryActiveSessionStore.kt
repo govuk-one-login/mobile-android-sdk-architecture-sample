@@ -6,12 +6,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import timber.log.Timber
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ActiveSessionStore
-import uk.gov.onelogin.libinit.libraries.di.LibrarySingletonScope
+import uk.gov.onelogin.libinit.libraries.di.SdkSingletonScope
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-@ContributesBinding(LibrarySingletonScope::class)
+@ContributesBinding(SdkSingletonScope::class)
 class InMemoryActiveSessionStore @Inject constructor() : ActiveSessionStore {
     private var isActiveSession: MutableStateFlow<Boolean> = MutableStateFlow(false)
     override fun read(): StateFlow<Boolean> =

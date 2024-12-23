@@ -6,11 +6,11 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.squareup.anvil.annotations.ContributesTo
 import dagger.Module
 import dagger.Provides
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import javax.inject.Named
 
 @Module
-@ContributesTo(LibraryScope::class)
+@ContributesTo(SdkScope::class)
 object SelectPhotoIdViewModelModule {
     const val FACTORY_NAME = "SelectPhotoIdViewModelFactory"
 

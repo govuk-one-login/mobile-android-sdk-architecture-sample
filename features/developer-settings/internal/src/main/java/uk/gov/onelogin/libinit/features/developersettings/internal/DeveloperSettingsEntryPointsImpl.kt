@@ -7,12 +7,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.squareup.anvil.annotations.ContributesBinding
 import uk.gov.onelogin.libinit.features.developersettings.internalapi.DeveloperSettingsEntryPoints
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import javax.inject.Inject
 import javax.inject.Named
 
 @ActivityScope
-@ContributesBinding(LibraryScope::class)
+@ContributesBinding(SdkScope::class)
 class DeveloperSettingsEntryPointsImpl @Inject constructor(
     @Named(DeveloperSettingsViewModelModule.FACTORY_NAME)
     private val viewModelProviderFactory: ViewModelProvider.Factory,

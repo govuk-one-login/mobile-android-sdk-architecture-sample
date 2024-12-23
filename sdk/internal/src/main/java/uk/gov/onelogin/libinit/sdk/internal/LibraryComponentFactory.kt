@@ -5,17 +5,17 @@ import timber.log.Timber
 import uk.gov.onelogin.libinit.features.cleardata.api.ClearDataComponent
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ActiveSessionComponent
 import uk.gov.onelogin.libinit.libraries.network.AuthenticatedHttpClient
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibraryComponent
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibrarySingleton
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkComponent
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingleton
 
-fun createLibraryComponent(
-    librarySingleton: LibrarySingleton,
+fun createSdkComponent(
+    sdkSingleton: SdkSingleton,
     authenticatedHttpClient: AuthenticatedHttpClient,
     activity: ComponentActivity,
-): LibraryComponent {
+): SdkComponent {
     Timber.d("Creating library component")
-    val component = librarySingleton.component
-    return DaggerMergedBaseLibraryComponent.factory().create(
+    val component = sdkSingleton.component
+    return DaggerMergedBaseSdkComponent.factory().create(
         clearDataComponent = component as ClearDataComponent,
         activeSessionComponent = component as ActiveSessionComponent,
         activity = activity,

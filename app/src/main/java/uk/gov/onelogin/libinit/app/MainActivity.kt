@@ -13,11 +13,11 @@ import androidx.compose.ui.Modifier
 import uk.gov.onelogin.libinit.app.ui.MainContent
 import uk.gov.onelogin.libinit.features.developersettings.api.DeveloperSettingsCard
 import uk.gov.onelogin.libinit.features.proveidentity.api.ProveIdentityCard
-import uk.gov.onelogin.libinit.sdk.api.Library
-import uk.gov.onelogin.libinit.sdk.api.rememberLibraryComponent
+import uk.gov.onelogin.libinit.sdk.api.Sdk
+import uk.gov.onelogin.libinit.sdk.api.rememberSdk
 
 class MainActivity : ComponentActivity() {
-    private val librarySingleton = Library.createInstance().apply {
+    private val librarySingleton = Sdk.createInstance().apply {
         clearData()
     }
     private val authenticatedHttpClient = CustomAuthenticatedHttpClient(
@@ -27,8 +27,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val libraryComponent = rememberLibraryComponent(
-                librarySingleton = librarySingleton,
+            val libraryComponent = rememberSdk(
+                sdkSingleton = librarySingleton,
                 authenticatedHttpClient = authenticatedHttpClient,
             )
             MainContent {

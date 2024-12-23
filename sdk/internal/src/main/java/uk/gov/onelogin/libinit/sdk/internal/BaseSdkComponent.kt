@@ -6,15 +6,15 @@ import dagger.BindsInstance
 import uk.gov.onelogin.libinit.features.cleardata.api.ClearDataComponent
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ActiveSessionComponent
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import uk.gov.onelogin.libinit.libraries.network.AuthenticatedHttpClient
 
 @ActivityScope
-@MergeComponent(LibraryScope::class, dependencies = [
+@MergeComponent(SdkScope::class, dependencies = [
     ClearDataComponent::class,
     ActiveSessionComponent::class,
 ])
-interface BaseLibraryComponent {
+interface BaseSdkComponent {
 
     @MergeComponent.Factory
     interface Factory {
@@ -23,6 +23,6 @@ interface BaseLibraryComponent {
             activeSessionComponent: ActiveSessionComponent,
             @BindsInstance activity: ComponentActivity,
             @BindsInstance authenticatedHttpClient: AuthenticatedHttpClient,
-        ): BaseLibraryComponent
+        ): BaseSdkComponent
     }
 }

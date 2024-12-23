@@ -8,11 +8,11 @@ import androidx.navigation.compose.composable
 import com.squareup.anvil.annotations.ContributesMultibinding
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentity
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityNavGraphProvider
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import javax.inject.Inject
 import javax.inject.Named
 
-@ContributesMultibinding(LibraryScope::class)
+@ContributesMultibinding(SdkScope::class)
 class SelectPhotoIdNavGraphProvider @Inject constructor(
     @Named(SelectPhotoIdViewModelModule.FACTORY_NAME)
     private val viewModelFactory: ViewModelProvider.Factory

@@ -4,19 +4,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import uk.gov.onelogin.libinit.libraries.compose.findActivity
 import uk.gov.onelogin.libinit.libraries.network.AuthenticatedHttpClient
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibrarySingleton
-import uk.gov.onelogin.libinit.sdk.sharedapi.LibraryComponent
-import uk.gov.onelogin.libinit.sdk.internal.createLibraryComponent
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingleton
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkComponent
+import uk.gov.onelogin.libinit.sdk.internal.createSdkComponent
 
 @Composable
-fun rememberLibraryComponent(
-    librarySingleton: LibrarySingleton,
+fun rememberSdk(
+    sdkSingleton: SdkSingleton,
     authenticatedHttpClient: AuthenticatedHttpClient
-): LibraryComponent {
+): SdkComponent {
     val activity = findActivity()
     return remember {
-        createLibraryComponent(
-            librarySingleton = librarySingleton,
+        createSdkComponent(
+            sdkSingleton = sdkSingleton,
             authenticatedHttpClient = authenticatedHttpClient,
             activity = activity
         )

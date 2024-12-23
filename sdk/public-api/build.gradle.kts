@@ -6,7 +6,7 @@ plugins {
 }
 
 configure<LibraryExtension> {
-    setNamespace(suffix = ".library.api")
+    setNamespace(suffix = ".sdk.api")
 }
 
 dependencies {

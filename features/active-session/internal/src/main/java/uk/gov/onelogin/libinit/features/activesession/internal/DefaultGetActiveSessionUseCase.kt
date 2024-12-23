@@ -5,10 +5,10 @@ import kotlinx.coroutines.flow.StateFlow
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ActiveSessionApi
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ActiveSessionStore
 import uk.gov.onelogin.libinit.features.activesession.internalapi.GetActiveSessionUseCase
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import javax.inject.Inject
 
-@ContributesBinding(LibraryScope::class)
+@ContributesBinding(SdkScope::class)
 class DefaultGetActiveSessionUseCase @Inject constructor(
     private val activeSessionApi: ActiveSessionApi,
     private val activeSessionStore: ActiveSessionStore,

@@ -3,12 +3,12 @@ package uk.gov.onelogin.libinit.features.activesession.internal
 import com.squareup.anvil.annotations.ContributesBinding
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ActiveSessionApi
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import uk.gov.onelogin.libinit.libraries.network.AuthenticatedHttpClient
 import javax.inject.Inject
 
 @ActivityScope
-@ContributesBinding(LibraryScope::class)
+@ContributesBinding(SdkScope::class)
 class FakeActiveSessionApi @Inject constructor(
     private val authenticatedHttpClient: AuthenticatedHttpClient,
 ) : ActiveSessionApi {

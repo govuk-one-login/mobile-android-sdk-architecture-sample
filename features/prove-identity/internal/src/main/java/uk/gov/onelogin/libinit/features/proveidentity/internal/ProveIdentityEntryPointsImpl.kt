@@ -8,12 +8,12 @@ import com.squareup.anvil.annotations.ContributesBinding
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityEntryPoints
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityNavGraphProvider
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import javax.inject.Inject
 import javax.inject.Named
 
 @ActivityScope
-@ContributesBinding(LibraryScope::class)
+@ContributesBinding(SdkScope::class)
 class ProveIdentityEntryPointsImpl @Inject constructor(
     @Named(ProveIdentityViewModelModule.FACTORY_NAME)
     private val viewModelProviderFactory: ViewModelProvider.Factory,

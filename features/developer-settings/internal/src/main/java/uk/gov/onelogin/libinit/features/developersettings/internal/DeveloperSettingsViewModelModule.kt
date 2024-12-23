@@ -10,11 +10,11 @@ import dagger.Provides
 import uk.gov.onelogin.libinit.features.activesession.internalapi.CreateActiveSessionUseCase
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ExpireActiveSessionUseCase
 import uk.gov.onelogin.libinit.features.activesession.internalapi.GetActiveSessionUseCase
-import uk.gov.onelogin.libinit.libraries.di.LibraryScope
+import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import javax.inject.Named
 
 @Module
-@ContributesTo(LibraryScope::class)
+@ContributesTo(SdkScope::class)
 object DeveloperSettingsViewModelModule {
     const val FACTORY_NAME = "DeveloperSettingsViewModelFactory"
 
