@@ -21,6 +21,7 @@ listOf(
     libs.plugins.compose.compiler,
     libs.plugins.ksp,
     libs.plugins.anvil,
+    libs.plugins.metro,
 ).forEach {
     project.plugins.apply(it.get().pluginId)
 }
