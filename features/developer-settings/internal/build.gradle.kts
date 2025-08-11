@@ -15,3 +15,8 @@ dependencies {
     implementation(project(":features:active-session:internal-api"))
     implementation(project(":libraries:di"))
 }
+android {
+    kotlinOptions {
+        freeCompilerArgs = listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
+    }
+}

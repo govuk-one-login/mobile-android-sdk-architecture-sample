@@ -18,7 +18,7 @@ object ProveIdentityViewModelModule {
 
     @Provides
     @Named(FACTORY_NAME)
-    fun provideFactory(
+    public fun provideFactory(
         getActiveSessionUseCase: GetActiveSessionUseCase,
     ): ViewModelProvider.Factory = viewModelFactory {
         initializer {

@@ -20,7 +20,7 @@ object DeveloperSettingsViewModelModule {
 
     @Provides
     @Named(FACTORY_NAME)
-    fun provideFactory(
+    public fun provideFactory(
         toggleActiveSession: ExpireActiveSessionUseCase,
         getActiveSessionUseCase: GetActiveSessionUseCase,
         createActiveSessionUseCase: CreateActiveSessionUseCase,
