@@ -1,6 +1,7 @@
 package uk.gov.onelogin.libinit.sdk.internal
 
 import androidx.activity.ComponentActivity
+import dev.zacsweers.metro.createGraphFactory
 import timber.log.Timber
 import uk.gov.onelogin.libinit.features.cleardata.api.ClearDataComponent
 import uk.gov.onelogin.libinit.features.activesession.internalapi.ActiveSessionComponent
@@ -15,10 +16,10 @@ fun createSdkComponent(
 ): SdkComponent {
     Timber.d("Creating library component")
     val component = sdkSingleton.component
-    return BaseSdkComponent.Factory.create(
+    return createGraphFactory<BaseSdkComponent.Factory>().create(
         clearDataComponent = component as ClearDataComponent,
         activeSessionComponent = component as ActiveSessionComponent,
         activity = activity,
         authenticatedHttpClient = authenticatedHttpClient
-    )
+    ) as SdkComponent
 }
