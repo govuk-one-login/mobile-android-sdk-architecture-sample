@@ -1,14 +1,14 @@
 package uk.gov.onelogin.libinit.sdk.internal
 
-import com.squareup.anvil.annotations.MergeComponent
+import dev.zacsweers.metro.DependencyGraph
 import uk.gov.onelogin.libinit.libraries.di.SdkSingletonScope
 import javax.inject.Singleton
 
 @Singleton
-@MergeComponent(SdkSingletonScope::class)
+@DependencyGraph(SdkSingletonScope::class)
 interface BaseSdkSingletonComponent {
 
-    @MergeComponent.Factory
+    @DependencyGraph.Factory
     interface Factory {
         fun create(): BaseSdkSingletonComponent
     }

@@ -15,7 +15,7 @@ fun createSdkComponent(
 ): SdkComponent {
     Timber.d("Creating library component")
     val component = sdkSingleton.component
-    return DaggerMergedBaseSdkComponent.factory().create(
+    return BaseSdkComponent.Factory.create(
         clearDataComponent = component as ClearDataComponent,
         activeSessionComponent = component as ActiveSessionComponent,
         activity = activity,

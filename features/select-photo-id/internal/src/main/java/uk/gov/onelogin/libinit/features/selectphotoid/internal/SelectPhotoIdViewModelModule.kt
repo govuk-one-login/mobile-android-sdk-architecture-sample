@@ -16,7 +16,7 @@ object SelectPhotoIdViewModelModule {
 
     @Provides
     @Named(FACTORY_NAME)
-    fun provideFactory(): ViewModelProvider.Factory = viewModelFactory {
+    public fun provideFactory(): ViewModelProvider.Factory = viewModelFactory {
         initializer {
             SelectPhotoIdViewModel()
         }

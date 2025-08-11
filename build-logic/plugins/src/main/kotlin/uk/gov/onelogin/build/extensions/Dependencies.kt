@@ -55,6 +55,7 @@ internal fun DependencyHandlerScope.libDeps(libs: LibrariesForLibs) {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.appcompat)
+    implementation(libs.anvil.annotations)
     implementation(libs.material)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.serialization.json)
