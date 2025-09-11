@@ -3,13 +3,13 @@ package uk.gov.onelogin.libinit.features.selectphotoid.internal
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
-import javax.inject.Named
 
-@Module
+@BindingContainer
 @ContributesTo(SdkScope::class)
 object SelectPhotoIdViewModelModule {
     const val FACTORY_NAME = "SelectPhotoIdViewModelFactory"

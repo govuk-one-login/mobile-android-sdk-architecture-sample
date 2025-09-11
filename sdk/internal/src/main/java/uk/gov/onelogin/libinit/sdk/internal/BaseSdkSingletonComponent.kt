@@ -1,10 +1,10 @@
 package uk.gov.onelogin.libinit.sdk.internal
 
 import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.SingleIn
 import uk.gov.onelogin.libinit.libraries.di.SdkSingletonScope
-import javax.inject.Singleton
 
-@Singleton
+@SingleIn(SdkSingletonScope::class)
 @DependencyGraph(SdkSingletonScope::class)
 interface BaseSdkSingletonComponent {
 

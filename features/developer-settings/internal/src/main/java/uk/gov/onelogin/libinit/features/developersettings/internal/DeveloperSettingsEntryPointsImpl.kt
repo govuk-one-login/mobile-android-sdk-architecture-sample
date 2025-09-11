@@ -5,15 +5,16 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 import uk.gov.onelogin.libinit.features.developersettings.internalapi.DeveloperSettingsEntryPoints
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
-import javax.inject.Inject
-import javax.inject.Named
 
 @ActivityScope
 @ContributesBinding(SdkScope::class)
-class DeveloperSettingsEntryPointsImpl @Inject constructor(
+@Inject
+class DeveloperSettingsEntryPointsImpl(
     @Named(DeveloperSettingsViewModelModule.FACTORY_NAME)
     private val viewModelProviderFactory: ViewModelProvider.Factory,
 ) : DeveloperSettingsEntryPoints {

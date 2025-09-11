@@ -1,6 +1,6 @@
 package uk.gov.onelogin.libinit.libraries.di
 
-import javax.inject.Scope
+import dev.zacsweers.metro.Scope
 
 @Scope
 @MustBeDocumented
