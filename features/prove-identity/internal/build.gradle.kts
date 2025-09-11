@@ -18,8 +18,3 @@ dependencies {
     implementation(project(":libraries:compose"))
     implementation(project(":libraries:navigation"))
 }
-android {
-    kotlinOptions {
-        freeCompilerArgs = listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
-    }
-}

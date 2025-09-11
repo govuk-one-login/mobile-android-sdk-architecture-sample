@@ -10,7 +10,7 @@ import uk.gov.onelogin.libinit.libraries.network.AuthenticatedHttpClient
 
 @ActivityScope
 @DependencyGraph(SdkScope::class)
-interface BaseSdkGraph {
+interface BaseSdkGraph: ViewModelGraph.Factory {
 
     @DependencyGraph.Factory
     interface Factory {

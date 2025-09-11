@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
-import dev.zacsweers.metro.Named
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityEntryPoints
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityNavGraphProvider
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
@@ -16,7 +15,6 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 @ContributesBinding(SdkScope::class)
 @Inject
 class ProveIdentityEntryPointsImpl(
-    @Named(ProveIdentityViewModelBindings.FACTORY_NAME)
     private val viewModelProviderFactory: ViewModelProvider.Factory,
     private val navGraphProviders: Set<@JvmSuppressWildcards ProveIdentityNavGraphProvider>
 ) : ProveIdentityEntryPoints {
