@@ -3,7 +3,6 @@ package uk.gov.onelogin.libinit.features.proveidentity.internalapi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import dev.zacsweers.metro.ContributesTo
-import uk.gov.onelogin.libinit.libraries.di.ActivityScope
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
 
 interface ProveIdentityEntryPoints {
@@ -11,7 +10,6 @@ interface ProveIdentityEntryPoints {
     fun ProveIdentityCard(modifier: Modifier)
 }
 
-@ActivityScope
 @ContributesTo(SdkScope::class)
 interface ProveIdentityEntryPointsProviders {
     fun proveIdentityEntryPoints(): ProveIdentityEntryPoints

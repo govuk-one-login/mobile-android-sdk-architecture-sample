@@ -4,11 +4,9 @@ import androidx.activity.ComponentActivity
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Includes
 import dev.zacsweers.metro.Provides
-import uk.gov.onelogin.libinit.libraries.di.ActivityScope
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import uk.gov.onelogin.libinit.libraries.network.AuthenticatedHttpClient
 
-@ActivityScope
 @DependencyGraph(SdkScope::class)
 interface BaseSdkGraph: ViewModelGraph.Factory {
 
