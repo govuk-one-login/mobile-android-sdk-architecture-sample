@@ -15,7 +15,7 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 
 @BindingContainer
 @ContributesTo(SdkScope::class)
-object DeveloperSettingsViewModelModule {
+object DeveloperSettingsViewModelBindings {
     const val FACTORY_NAME = "DeveloperSettingsViewModelFactory"
 
     @Provides

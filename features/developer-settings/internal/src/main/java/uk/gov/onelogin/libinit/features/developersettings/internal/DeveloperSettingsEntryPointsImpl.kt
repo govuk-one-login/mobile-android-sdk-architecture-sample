@@ -15,7 +15,7 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 @ContributesBinding(SdkScope::class)
 @Inject
 class DeveloperSettingsEntryPointsImpl(
-    @Named(DeveloperSettingsViewModelModule.FACTORY_NAME)
+    @Named(DeveloperSettingsViewModelBindings.FACTORY_NAME)
     private val viewModelProviderFactory: ViewModelProvider.Factory,
 ) : DeveloperSettingsEntryPoints {
     @Composable

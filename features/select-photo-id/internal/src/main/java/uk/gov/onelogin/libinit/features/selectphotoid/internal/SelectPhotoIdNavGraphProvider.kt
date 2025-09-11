@@ -15,7 +15,7 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 @ContributesIntoSet(SdkScope::class)
 @Inject
 class SelectPhotoIdNavGraphProvider(
-    @Named(SelectPhotoIdViewModelModule.FACTORY_NAME)
+    @Named(SelectPhotoIdViewModelBindings.FACTORY_NAME)
     private val viewModelFactory: ViewModelProvider.Factory
 ) : ProveIdentityNavGraphProvider {
     override fun NavGraphBuilder.contributeToGraph(

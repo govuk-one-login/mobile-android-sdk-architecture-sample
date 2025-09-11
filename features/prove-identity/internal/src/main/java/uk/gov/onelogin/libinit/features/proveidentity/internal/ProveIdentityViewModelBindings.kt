@@ -13,7 +13,7 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 
 @BindingContainer
 @ContributesTo(SdkScope::class)
-object ProveIdentityViewModelModule {
+object ProveIdentityViewModelBindings {
     const val FACTORY_NAME = "ProveIdentityViewModelFactory"
 
     @Provides

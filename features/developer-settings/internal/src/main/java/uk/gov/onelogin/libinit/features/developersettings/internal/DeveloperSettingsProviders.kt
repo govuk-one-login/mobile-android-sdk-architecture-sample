@@ -8,8 +8,8 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 
 @ActivityScope
 @ContributesTo(SdkScope::class)
-interface DeveloperSettingsComponent {
-    @Named(DeveloperSettingsViewModelModule.FACTORY_NAME)
+interface DeveloperSettingsProviders {
+    @Named(DeveloperSettingsViewModelBindings.FACTORY_NAME)
     fun viewModelProviderFactory(): ViewModelProvider.Factory
 }
 

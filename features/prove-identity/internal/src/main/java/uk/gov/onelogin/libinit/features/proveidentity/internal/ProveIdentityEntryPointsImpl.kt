@@ -16,7 +16,7 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 @ContributesBinding(SdkScope::class)
 @Inject
 class ProveIdentityEntryPointsImpl(
-    @Named(ProveIdentityViewModelModule.FACTORY_NAME)
+    @Named(ProveIdentityViewModelBindings.FACTORY_NAME)
     private val viewModelProviderFactory: ViewModelProvider.Factory,
     private val navGraphProviders: Set<@JvmSuppressWildcards ProveIdentityNavGraphProvider>
 ) : ProveIdentityEntryPoints {

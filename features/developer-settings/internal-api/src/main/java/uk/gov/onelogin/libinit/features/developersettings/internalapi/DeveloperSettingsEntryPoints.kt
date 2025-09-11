@@ -17,6 +17,6 @@ interface DeveloperSettingsEntryPoints {
 
 @ActivityScope
 @ContributesTo(SdkScope::class)
-interface DeveloperSettingsEntryPointsComponent {
+interface DeveloperSettingsEntryPointsProviders {
     fun developerSettingsEntryPoints(): DeveloperSettingsEntryPoints
 }

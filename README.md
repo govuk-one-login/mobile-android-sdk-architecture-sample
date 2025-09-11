@@ -45,7 +45,7 @@ val sdkSingleton = Sdk.createInstance().apply {
 @Composable
 fun MyComposable() {
     // Initialise the local SDK state
-    val sdkComponent = rememberSdk(
+    val sdkGraph = rememberSdk(
         sdkSingleton = sdkSingleton,
         authenticatedHttpClient = authenticatedHttpClient,
     )
@@ -58,7 +58,7 @@ fun MyComposable() {
 @Composable
 fun MyComposable() {
     ProveIdentityCard(
-        component = sdkComponent,
+        graph = sdkGraph,
     )
 }
 ```

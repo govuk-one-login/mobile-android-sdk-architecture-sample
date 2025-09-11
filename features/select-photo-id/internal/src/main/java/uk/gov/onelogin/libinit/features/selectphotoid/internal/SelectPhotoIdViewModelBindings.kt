@@ -11,7 +11,7 @@ import uk.gov.onelogin.libinit.libraries.di.SdkScope
 
 @BindingContainer
 @ContributesTo(SdkScope::class)
-object SelectPhotoIdViewModelModule {
+object SelectPhotoIdViewModelBindings {
     const val FACTORY_NAME = "SelectPhotoIdViewModelFactory"
 
     @Provides

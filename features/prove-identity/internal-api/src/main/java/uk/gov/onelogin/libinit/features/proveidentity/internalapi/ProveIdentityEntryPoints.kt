@@ -13,6 +13,6 @@ interface ProveIdentityEntryPoints {
 
 @ActivityScope
 @ContributesTo(SdkScope::class)
-interface ProveIdentityEntryPointsComponent {
+interface ProveIdentityEntryPointsProviders {
     fun proveIdentityEntryPoints(): ProveIdentityEntryPoints
 }

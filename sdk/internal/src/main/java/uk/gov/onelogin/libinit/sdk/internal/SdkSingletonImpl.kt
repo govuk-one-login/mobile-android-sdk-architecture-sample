@@ -4,16 +4,16 @@ import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.createGraphFactory
 import uk.gov.onelogin.libinit.features.cleardata.api.ClearDataUseCase
 import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingleton
-import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingletonComponent
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingletonGraph
 
 class SdkSingletonImpl : SdkSingleton {
-    private val mergedComponent =
-        createGraphFactory<BaseSdkSingletonComponent.Factory>().create()
+    private val baseGraph =
+        createGraphFactory<BaseSdkSingletonGraph.Factory>().create()
 
-    override val component: SdkSingletonComponent = mergedComponent as SdkSingletonComponent
+    override val graph: SdkSingletonGraph = baseGraph as SdkSingletonGraph
 
     init {
-        mergedComponent.inject(this)
+        baseGraph.inject(this)
     }
 
     @Inject

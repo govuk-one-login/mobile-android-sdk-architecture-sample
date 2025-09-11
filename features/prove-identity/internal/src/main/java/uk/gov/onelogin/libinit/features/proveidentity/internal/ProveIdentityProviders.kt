@@ -9,8 +9,8 @@ import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityN
 
 @ActivityScope
 @ContributesTo(SdkScope::class)
-interface ProveIdentityComponent {
-    @Named(ProveIdentityViewModelModule.FACTORY_NAME)
+interface ProveIdentityProviders {
+    @Named(ProveIdentityViewModelBindings.FACTORY_NAME)
     fun proveIdentityViewModelFactory(): ViewModelProvider.Factory
 
     fun proveIdentityNavGraphProviders(): Set<ProveIdentityNavGraphProvider>

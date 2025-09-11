@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val libraryComponent = rememberSdk(
+            val sdkGraph = rememberSdk(
                 sdkSingleton = librarySingleton,
                 authenticatedHttpClient = authenticatedHttpClient,
             )
@@ -36,13 +36,13 @@ class MainActivity : ComponentActivity() {
 
                 DeveloperSettingsCard(
                     modifier = Modifier.fillMaxWidth(),
-                    component = libraryComponent,
+                    graph = sdkGraph,
                     debugCounter = debugCounter,
                     onClickDebugCounter = { debugCounter += 1 }
                 )
 
                 ProveIdentityCard(
-                    component = libraryComponent,
+                    graph = sdkGraph,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
