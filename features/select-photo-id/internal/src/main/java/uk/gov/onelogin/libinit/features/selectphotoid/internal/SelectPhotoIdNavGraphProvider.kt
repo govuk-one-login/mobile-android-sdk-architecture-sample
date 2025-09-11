@@ -5,14 +5,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentity
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityNavGraphProvider
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
 import javax.inject.Inject
 import javax.inject.Named
 
-@ContributesMultibinding(SdkScope::class)
+@ContributesIntoSet(SdkScope::class)
 class SelectPhotoIdNavGraphProvider @Inject constructor(
     @Named(SelectPhotoIdViewModelModule.FACTORY_NAME)
     private val viewModelFactory: ViewModelProvider.Factory

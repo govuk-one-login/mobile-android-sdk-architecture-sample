@@ -1,6 +1,5 @@
 package uk.gov.onelogin.build
 
-//import com.squareup.anvil.plugin.AnvilExtension
 import com.android.build.gradle.LibraryExtension
 import dev.zacsweers.metro.gradle.MetroPluginExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
@@ -22,7 +21,6 @@ listOf(
     libs.plugins.kotlin.serialization,
     libs.plugins.compose.compiler,
     libs.plugins.ksp,
-//    libs.plugins.anvil,
     libs.plugins.metro,
 ).forEach {
     project.plugins.apply(it.get().pluginId)
@@ -51,11 +49,3 @@ dependencies {
     appDeps(libs)
     libDeps(libs)
 }
-
-//configure<AnvilExtension> {
-//    disableComponentMerging = false
-//    useKsp(
-//        contributesAndFactoryGeneration = true,
-//        componentMerging = true,
-//    )
-//}

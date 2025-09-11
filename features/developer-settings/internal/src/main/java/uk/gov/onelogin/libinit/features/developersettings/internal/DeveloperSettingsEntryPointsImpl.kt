@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.squareup.anvil.annotations.ContributesBinding
+import dev.zacsweers.metro.ContributesBinding
 import uk.gov.onelogin.libinit.features.developersettings.internalapi.DeveloperSettingsEntryPoints
 import uk.gov.onelogin.libinit.libraries.di.ActivityScope
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
