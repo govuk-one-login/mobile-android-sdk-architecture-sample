@@ -26,13 +26,6 @@ listOf(
     project.plugins.apply(it.get().pluginId)
 }
 
-configure<MetroPluginExtension> {
-    interop {
-        includeDagger()
-        includeAnvil()
-    }
-}
-
 configure<LibraryExtension> {
     setAndroidSdkVersions()
     setUiConfig()
