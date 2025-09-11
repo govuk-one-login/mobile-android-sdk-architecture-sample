@@ -7,8 +7,8 @@ import org.gradle.api.JavaVersion
 
 private const val BASE_APPLICATION_ID = "uk.gov.onelogin.libinit"
 private const val BASE_NAMESPACE = "uk.gov.onelogin.libinit"
-private const val COMPILE_SDK_VERSION = 35
-private const val TARGET_SDK_VERSION = 34
+private const val COMPILE_SDK_VERSION = 36
+private const val TARGET_SDK_VERSION = 36
 private const val MIN_SDK_VERSION = 29
 
 /**
