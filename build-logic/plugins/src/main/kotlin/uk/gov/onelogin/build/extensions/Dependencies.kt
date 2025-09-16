@@ -60,9 +60,6 @@ internal fun DependencyHandlerScope.libDeps(libs: LibrariesForLibs) {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.timber)
 
-    implementation(libs.dagger)
-    ksp(libs.dagger.compiler)
-
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

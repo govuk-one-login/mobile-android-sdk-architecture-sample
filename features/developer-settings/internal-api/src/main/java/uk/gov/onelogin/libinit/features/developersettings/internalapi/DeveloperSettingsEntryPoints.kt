@@ -2,8 +2,7 @@ package uk.gov.onelogin.libinit.features.developersettings.internalapi
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.squareup.anvil.annotations.ContributesTo
-import uk.gov.onelogin.libinit.libraries.di.ActivityScope
+import dev.zacsweers.metro.ContributesTo
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
 
 interface DeveloperSettingsEntryPoints {
@@ -15,8 +14,7 @@ interface DeveloperSettingsEntryPoints {
     )
 }
 
-@ActivityScope
 @ContributesTo(SdkScope::class)
-interface DeveloperSettingsEntryPointsComponent {
+interface DeveloperSettingsEntryPointsProviders {
     fun developerSettingsEntryPoints(): DeveloperSettingsEntryPoints
 }

@@ -1,10 +1,11 @@
 package uk.gov.onelogin.build
 
-import com.squareup.anvil.plugin.AnvilExtension
 import com.android.build.gradle.LibraryExtension
+import dev.zacsweers.metro.gradle.MetroPluginExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension
 import uk.gov.onelogin.build.extensions.appDeps
 import org.gradle.accessors.dm.LibrariesForLibs
+import org.gradle.kotlin.dsl.support.kotlinCompilerOptions
 import uk.gov.onelogin.build.extensions.setAndroidSdkVersions
 import uk.gov.onelogin.build.extensions.setUiConfig
 import uk.gov.onelogin.build.extensions.libDeps
@@ -20,11 +21,10 @@ listOf(
     libs.plugins.kotlin.serialization,
     libs.plugins.compose.compiler,
     libs.plugins.ksp,
-    libs.plugins.anvil,
+    libs.plugins.metro,
 ).forEach {
     project.plugins.apply(it.get().pluginId)
 }
-
 
 configure<LibraryExtension> {
     setAndroidSdkVersions()
@@ -41,12 +41,4 @@ configure<KotlinAndroidProjectExtension> {
 dependencies {
     appDeps(libs)
     libDeps(libs)
-}
-
-configure<AnvilExtension> {
-    disableComponentMerging = false
-    useKsp(
-        contributesAndFactoryGeneration = true,
-        componentMerging = true,
-    )
 }

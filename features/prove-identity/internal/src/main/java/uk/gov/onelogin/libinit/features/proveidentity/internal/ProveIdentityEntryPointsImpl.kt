@@ -4,18 +4,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.squareup.anvil.annotations.ContributesBinding
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityEntryPoints
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityNavGraphProvider
-import uk.gov.onelogin.libinit.libraries.di.ActivityScope
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
-import javax.inject.Inject
-import javax.inject.Named
 
-@ActivityScope
+@SingleIn(SdkScope::class)
 @ContributesBinding(SdkScope::class)
-class ProveIdentityEntryPointsImpl @Inject constructor(
-    @Named(ProveIdentityViewModelModule.FACTORY_NAME)
+@Inject
+class ProveIdentityEntryPointsImpl(
     private val viewModelProviderFactory: ViewModelProvider.Factory,
     private val navGraphProviders: Set<@JvmSuppressWildcards ProveIdentityNavGraphProvider>
 ) : ProveIdentityEntryPoints {

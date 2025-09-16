@@ -5,17 +5,17 @@ import androidx.compose.runtime.remember
 import uk.gov.onelogin.libinit.libraries.compose.findActivity
 import uk.gov.onelogin.libinit.libraries.network.AuthenticatedHttpClient
 import uk.gov.onelogin.libinit.sdk.sharedapi.SdkSingleton
-import uk.gov.onelogin.libinit.sdk.sharedapi.SdkComponent
-import uk.gov.onelogin.libinit.sdk.internal.createSdkComponent
+import uk.gov.onelogin.libinit.sdk.sharedapi.SdkGraph
+import uk.gov.onelogin.libinit.sdk.internal.createSdkGraph
 
 @Composable
 fun rememberSdk(
     sdkSingleton: SdkSingleton,
     authenticatedHttpClient: AuthenticatedHttpClient
-): SdkComponent {
+): SdkGraph {
     val activity = findActivity()
     return remember {
-        createSdkComponent(
+        createSdkGraph(
             sdkSingleton = sdkSingleton,
             authenticatedHttpClient = authenticatedHttpClient,
             activity = activity

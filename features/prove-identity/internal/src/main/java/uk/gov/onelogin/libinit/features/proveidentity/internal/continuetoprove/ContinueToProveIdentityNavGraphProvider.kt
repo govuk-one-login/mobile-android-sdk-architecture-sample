@@ -3,14 +3,15 @@ package uk.gov.onelogin.libinit.features.proveidentity.internal.continuetoprove
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.Inject
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentity
 import uk.gov.onelogin.libinit.features.proveidentity.internalapi.ProveIdentityNavGraphProvider
 import uk.gov.onelogin.libinit.libraries.di.SdkScope
-import javax.inject.Inject
 
-@ContributesMultibinding(SdkScope::class)
-class ContinueToProveIdentityNavGraphProvider @Inject constructor() :
+@ContributesIntoSet(SdkScope::class)
+@Inject
+class ContinueToProveIdentityNavGraphProvider() :
     ProveIdentityNavGraphProvider {
     override fun NavGraphBuilder.contributeToGraph(
         navController: NavController
