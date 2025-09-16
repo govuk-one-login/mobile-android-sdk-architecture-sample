@@ -17,7 +17,7 @@ import uk.gov.onelogin.libinit.sdk.api.Sdk
 import uk.gov.onelogin.libinit.sdk.api.rememberSdk
 
 class MainActivity : ComponentActivity() {
-    private val librarySingleton = Sdk.createInstance().apply {
+    private val sdkSingleton = Sdk.createInstance().apply {
         clearData()
     }
     private val authenticatedHttpClient = CustomAuthenticatedHttpClient(
@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val sdkGraph = rememberSdk(
-                sdkSingleton = librarySingleton,
+                sdkSingleton = sdkSingleton,
                 authenticatedHttpClient = authenticatedHttpClient,
             )
             MainContent {
